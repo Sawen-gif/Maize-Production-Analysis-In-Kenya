@@ -1,10 +1,10 @@
-7. Correlation Analysis: Maize Area and Production
+Correlation Analysis: Maize Area and Production
 
-7.1 Objective
+ Objective
 
 The objective of this analysis was to examine the strength, direction, and statistical significance of the relationship between the area under maize cultivation and maize production across the observations in the dataset.
 
-7.2 Pearson Correlation Analysis
+Pearson Correlation Analysis
 
 Pearson's product-moment correlation coefficient was used to assess the strength and direction of the linear association between maize area cultivated and total maize production.
 
@@ -18,7 +18,7 @@ p-value| < 2.2 × 10⁻¹⁶
 95% Confidence Interval| 0.5794 – 0.6989
 Sample Size| 374
 
-7.3 Findings and Interpretation
+ Findings and Interpretation
 
 The analysis revealed a moderately strong positive correlation between maize area cultivated and maize production (r = 0.6430).
 
@@ -30,7 +30,7 @@ Furthermore, the 95% confidence interval (0.5794–0.6989) does not include zero
 
 The correlation coefficient suggests that approximately 41.35% of the variation in the standardized linear association is shared between the two variables (r² ≈ 0.4135). This should not be interpreted as the percentage of maize production explained causally by cultivated area.
 
-7.4 Conclusion
+ Conclusion
 
 The findings demonstrate a statistically significant and moderately strong positive relationship between maize area cultivated and maize production. This suggests that cultivated land area is an important factor associated with maize production across the observations examined.
 
@@ -38,7 +38,7 @@ However, maize production is also potentially influenced by other factors, inclu
 
 Further analysis using regression modelling could provide additional insights into the contribution of cultivated area and other explanatory variables to variations in maize production.
 
-7.5 Statistical Implication
+Statistical Implication
 
 The null hypothesis (H₀), stating that there is no linear correlation between maize area cultivated and maize production, is rejected at the 5% significance level.
 
