@@ -1,0 +1,14 @@
+Interpretation of Descriptive Statistics
+The descriptive statistical summary provides an overview of the distribution, central tendency, and variability of maize production variables, namely Area, Production, and Yield.
+1. Area
+The area variable has a minimum value of 84 and a maximum of 273,056. The first quartile (Q1) is 16,752, indicating that 25% of the observations have area values below or equal to this figure. The median is 35,638, while the mean is 46,228.
+The mean being higher than the median suggests a positively skewed distribution. This indicates that a relatively small number of observations with exceptionally large cultivated areas may be pulling the average upwards.
+The third quartile (Q3) is 71,954, meaning that 75% of the observations fall below or equal to this value. The wide range between the minimum and maximum also suggests considerable variation in cultivated maize area across the observations.
+2. Production
+Maize production ranges from a minimum of 36.7 to a maximum of 548,196. The first quartile is 12,839, while the median production is 47,378.5. The mean is considerably higher at 76,921.
+The difference between the mean and median suggests a positively skewed distribution, indicating that some observations record substantially higher production levels than the majority.
+The third quartile is 92,709.8, suggesting that 75% of the recorded production values fall below this threshold. The considerable difference between the minimum and maximum indicates substantial variation in maize production across the dataset.
+3. Yield
+Yield has a minimum value of 0.07127 and a maximum of 6.16279. The first quartile is 0.79234, while the median is 1.24794. The mean yield is 1.46117, with the third quartile standing at 1.88249.
+The mean being slightly higher than the median suggests a positively skewed distribution. This indicates that some observations have relatively high yields compared to the majority.
+The middle 50% of observations fall between 0.79234 and 1.88249, providing an indication of the typical variation in maize yield.
