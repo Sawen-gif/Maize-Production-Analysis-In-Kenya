@@ -4,16 +4,6 @@ Overview
 
 This script performs Exploratory Data Analysis (EDA) on maize production data across different counties and years. It examines national production trends, county-level performance, yield patterns and variability in maize production.
 
-Libraries Used
-
-- "dplyr" – Data manipulation.
-- "tidyr" – Data organization.
-- "ggplot2" – Data visualization.
-- "lmtest" – Statistical model diagnostics.
-- "broom" – Statistical model outputs.
-- "purrr" – Functional programming.
-- "scales" – Visualization scales.
-- "janitor" – Data cleaning.
 
 Analytical Procedures
 
@@ -64,7 +54,6 @@ Statistical Techniques
 
 - Descriptive statistics.
 - Data aggregation.
-- Linear regression.
 - Growth rate calculations.
 - Weighted yield estimation.
 - County-level ranking.
@@ -73,3 +62,159 @@ Statistical Techniques
 Conclusion
 
 The EDA provides insights into temporal and geographical differences in maize production. It identifies production patterns, highlights county-level performance and assesses yield variability, providing a foundation for further statistical modelling and agricultural research.
+
+### R Script
+
+```r
+# ============================================================
+# EXPLORATORY DATA ANALYSIS (EDA)
+# MAIZE PRODUCTION DATA
+# ============================================================
+
+# ---- 1. LOAD REQUIRED LIBRARIES ----
+
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(lmtest)
+library(broom)
+library(purrr)
+library(scales)
+library(janitor)
+
+
+# ---- 2. INITIAL DATA EXPLORATION ----
+
+# View first and last observations
+head(maize)
+tail(maize)
+
+# Examine dataset structure
+str(maize)
+
+# Dataset dimensions
+dim(maize)
+
+# Column names
+names(maize)
+
+# Summary statistics
+summary(maize)
+
+# Descriptive statistics for key variables
+print(summary(maize[, c("Area", "Production", "Yield")]))
+
+# Standard deviations
+print(sapply(maize[, c("Area", "Production", "Yield")], sd))
+
+
+# ---- 3. NATIONAL PRODUCTION TRENDS ----
+
+national <- maize %>%
+  group_by(Year) %>%
+  summarise(
+    Area = sum(Area),
+    Production = sum(Production),
+    Yield = Production / Area,
+    .groups = "drop"
+  ) %>%
+  mutate(
+    Prod_growth_pct = (Production / lag(Production) - 1) * 100,
+    Yield_growth_pct = (Yield / lag(Yield) - 1) * 100
+  )
+
+# Display national trends
+print(national)
+
+# Export national trends
+dir.create("outputs", showWarnings = FALSE)
+
+write.csv(
+  national,
+  "outputs/national_trends.csv",
+  row.names = FALSE
+)
+
+# Note: Growth for 2020 is measured against 2018
+# because 2019 is missing.
+
+
+# ---- 4. LINEAR TREND ANALYSIS ----
+
+# Area trend
+cat("\nTrend: Area\n")
+print(summary(lm(Area ~ Year, data = national))$coefficients)
+
+# Production trend
+cat("\nTrend: Production\n")
+print(summary(lm(Production ~ Year, data = national))$coefficients)
+
+# Yield trend
+cat("\nTrend: Yield\n")
+print(summary(lm(Yield ~ Year, data = national))$coefficients)
+
+
+# ---- 5. COUNTY-LEVEL RANKING ----
+
+county_summary <- maize %>%
+  group_by(County) %>%
+  summarise(
+    Mean_Area = mean(Area),
+    Mean_Production = mean(Production),
+    Mean_Yield = sum(Production) / sum(Area),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(Mean_Production)) %>%
+  mutate(
+    Rank_Production = row_number(),
+    Rank_Yield = rank(-Mean_Yield, ties.method = "first")
+  )
+
+# Display top 10 counties
+print(head(county_summary, 10))
+
+# Export county rankings
+write.csv(
+  county_summary,
+  "outputs/county_ranking.csv",
+  row.names = FALSE
+)
+
+
+# ---- 6. COUNTY-LEVEL VARIABILITY ----
+
+cv <- maize %>%
+  group_by(County) %>%
+  summarise(
+    Mean_Yield = mean(Yield),
+    SD_Yield = sd(Yield),
+    CV_Yield = SD_Yield / Mean_Yield * 100,
+    CV_Production = sd(Production) / mean(Production) * 100,
+    .groups = "drop"
+  ) %>%
+  mutate(
+    Stability = case_when(
+      CV_Yield < 20 ~ "Stable (<20%)",
+      CV_Yield < 35 ~ "Moderate (20-35%)",
+      TRUE ~ "Highly variable (>35%)"
+    )
+  ) %>%
+  arrange(desc(CV_Yield))
+
+# Display top 10 counties by yield variability
+print(head(cv, 10))
+
+# Display stability classification
+print(table(cv$Stability))
+
+# Export variability results
+write.csv(
+  cv,
+  "outputs/county_variability.csv",
+  row.names = FALSE
+)
+
+# ============================================================
+# END OF EXPLORATORY DATA ANALYSIS
+# ============================================================
+```
