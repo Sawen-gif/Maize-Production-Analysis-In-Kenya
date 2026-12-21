@@ -1,0 +1,3 @@
+The Breusch-Pagan test (LM = 2.20, p = 0.138) found no significant heteroscedasticity in the pooled log-linear model. 
+However, an F-test comparing the pooled model with a county fixed-effects model was highly significant (F(46, 326) = 10.01, p < 0.001), indicating unobserved county-specific differences in maize production.
+The fixed-effects specification was therefore preferred to the pooled model.
