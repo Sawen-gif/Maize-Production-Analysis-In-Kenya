@@ -1,0 +1,99 @@
+Data Visualization and Statistical Interpretation
+
+This section presents graphical analyses of maize production data across Kenyan counties and years. The visualizations explore temporal yield trends, county-level production differences, spatial yield variability, relationships between production and cultivated area, and the distribution of maize yields over time.
+
+The figures provide complementary descriptive insights into the structure, variability and performance of maize production across the observed geographical and temporal dimensions.
+
+Figure 1: National Average Maize Yield Trend (2012–2020)
+
+The line graph illustrates fluctuations in national average maize yield, measured in metric tonnes per hectare (MT/ha), across the observed years.
+
+The results indicate considerable temporal variation in maize productivity. National average yield declined gradually between 2012 and 2014, followed by an improvement in 2015. A substantial decline occurred in 2016, representing the lowest observed national average yield during the period. Productivity subsequently recovered in 2017 and reached its highest observed level in 2018 before declining again in 2020.
+
+The pronounced fluctuations suggest that maize productivity was not consistent across the observation period. These variations may reflect differences in climatic conditions, agricultural inputs, production practices and other environmental or socioeconomic factors.
+
+Statistical implication: The observed fluctuations demonstrate temporal instability in national maize productivity, highlighting the importance of examining year-specific production conditions when assessing agricultural performance.
+
+Figure 2: Top 10 Counties by Mean Maize Production
+
+This horizontal bar chart ranks the ten leading counties according to their mean maize production, measured in metric tonnes (MT).
+
+Trans Nzoia records the highest mean production, followed by Uasin Gishu and Bungoma. Narok and Kakamega also demonstrate substantial production levels, while Nandi, Nakuru, Kisii, Homa Bay and Meru complete the top ten.
+
+The differences in bar lengths indicate considerable variation in average production among the leading counties. Trans Nzoia and Uasin Gishu demonstrate particularly strong production performance relative to the other counties.
+
+These differences may be associated with variations in cultivated land area, agricultural suitability, farming intensity and production systems.
+
+Statistical implication: The ranking demonstrates the concentration of maize production within particular counties. However, total production should be distinguished from productivity because counties with larger cultivated areas may record higher output without necessarily achieving higher yields per hectare.
+
+Figure 3: Highest and Lowest Yielding Counties
+
+The visualization compares the ten highest-yielding and ten lowest-yielding counties using average maize yield measured in MT/ha.
+
+The highest-yielding group is dominated by counties such as Trans Nzoia, Uasin Gishu, Elgeyo-Marakwet, Bungoma and Nandi. These counties demonstrate relatively strong land productivity compared with the rest of the selected counties.
+
+Conversely, Garissa, Wajir, Laikipia, Isiolo and Kwale appear among the lowest-yielding counties. Kitui records the lowest average yield among the counties presented.
+
+The substantial difference between the two groups demonstrates geographical disparities in maize productivity. Such differences may be associated with agroecological conditions, rainfall distribution, soil characteristics, access to agricultural inputs and differences in farming systems.
+
+Statistical implication: The comparison highlights spatial heterogeneity in maize yield performance. It also demonstrates why agricultural productivity assessments should consider yield per unit area rather than relying exclusively on total production.
+
+Figure 4: Distribution of County Maize Yield Coefficients of Variation (CV)
+
+The histogram illustrates the distribution of county-level yield coefficients of variation, expressed as percentages.
+
+The coefficient of variation provides a standardized measure of relative variability and is calculated as the ratio of the standard deviation to the mean, multiplied by 100.
+
+The distribution indicates that most counties have relatively moderate CV values, with the highest concentration occurring within the lower CV intervals. However, the distribution is positively skewed, with fewer counties exhibiting substantially higher levels of relative yield variability.
+
+An exceptionally high CV observation, located approximately around 170%, is visible at the extreme right of the distribution. This observation suggests substantial relative instability in yield for at least one county and warrants further investigation.
+
+Statistical implication: The positively skewed distribution indicates that yield variability is not uniform across counties. While many counties exhibit relatively moderate variation, a smaller number experience considerably greater instability. The extreme observation should be investigated to establish whether it reflects genuine agricultural variability or an unusual data characteristic.
+
+Figure 5: Relationship Between Logarithmic Production and Cultivated Area
+
+The scatter plot examines the relationship between the natural logarithm of maize production and the natural logarithm of cultivated area.
+
+Each point represents an observation, while the red regression line illustrates the overall linear relationship between the two logarithmically transformed variables.
+
+The visualization reveals a strong positive linear association between log-transformed cultivated area and log-transformed production. Generally, observations with larger cultivated areas tend to record higher maize production.
+
+Although the majority of observations follow the general upward trend, some deviations from the regression line are evident. These deviations suggest that production differences cannot be explained by cultivated area alone.
+
+Other factors, particularly yield differences, agricultural practices and environmental conditions, may contribute to the observed variation in production.
+
+Statistical implication: The positive relationship supports the use of regression modelling to investigate the association between cultivated area and maize production. Since both variables are logarithmically transformed, the relationship can also be examined using a log-log regression framework, where the estimated slope represents an elasticity.
+
+Importantly, the observed association does not independently establish causality.
+
+Figure 6: Distribution of County Maize Yield by Year
+
+The boxplot compares the distribution of county-level maize yields across the observed years.
+
+Each box represents the interquartile range (IQR), containing the middle 50% of yield observations. The horizontal line within each box represents the median, while the whiskers illustrate the spread of observations within the plotting convention. Individual points beyond the whiskers represent potential outlying observations.
+
+The results reveal differences in the median yield and dispersion across years. The 2012 distribution exhibits a relatively high median and a wide spread, while 2014 and 2016 demonstrate comparatively lower median yields.
+
+The 2018 distribution shows a relatively high median compared with several other years, although substantial variation remains evident among counties.
+
+Several extreme observations appear across the years, indicating that certain counties achieved exceptionally high yields relative to the general county distribution.
+
+The differences in box widths, whisker lengths and outlier patterns demonstrate that yield variability changes over time.
+
+Statistical implication: The boxplots reveal temporal differences in both the central tendency and dispersion of county-level maize yields. They also highlight potential outliers and the heterogeneous nature of agricultural productivity across counties. These findings provide a descriptive foundation for further statistical investigations into differences in yield across years.
+
+---
+
+Overall Interpretation of the Visualizations
+
+Collectively, the six figures demonstrate three important characteristics of maize production in Kenya:
+
+1. Temporal variability: National average maize yield fluctuates considerably across the observed years, indicating that productivity is not constant over time.
+
+2. Spatial heterogeneity: Significant differences exist in both total maize production and yield among counties. High production does not necessarily imply high land productivity.
+
+3. Production and yield variability: The relationship between cultivated area and production is strongly positive, while the distribution of county-level yield variability reveals differences in agricultural stability.
+
+The visualizations provide an important foundation for subsequent statistical analysis, including descriptive statistics, correlation analysis, regression modelling and inferential comparisons.
+
+The findings emphasize the importance of examining maize production from both spatial and temporal perspectives to obtain a more comprehensive understanding of agricultural productivity in Kenya.
