@@ -106,4 +106,3 @@ cat(
 - Observations: 374
 - Counties: 47
 
-*Note: These are the expected counts from the original script and should be confirmed against the actual dataset.*
