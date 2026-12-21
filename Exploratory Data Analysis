@@ -1,0 +1,75 @@
+2. Exploratory Data Analysis (EDA)
+
+Overview
+
+This script performs Exploratory Data Analysis (EDA) on maize production data across different counties and years. It examines national production trends, county-level performance, yield patterns and variability in maize production.
+
+Libraries Used
+
+- "dplyr" – Data manipulation.
+- "tidyr" – Data organization.
+- "ggplot2" – Data visualization.
+- "lmtest" – Statistical model diagnostics.
+- "broom" – Statistical model outputs.
+- "purrr" – Functional programming.
+- "scales" – Visualization scales.
+- "janitor" – Data cleaning.
+
+Analytical Procedures
+
+1. Initial Data Exploration
+
+- Dataset dimensions and structure.
+- Variable inspection.
+- Descriptive statistics.
+- Mean and standard deviation calculations.
+
+2. National Production Trends
+
+- Annual maize production trends.
+- Total harvested area.
+- National maize yield.
+- Percentage growth in production.
+- Percentage growth in yield.
+- Linear regression trend analysis.
+
+3. County-Level Performance
+
+- County-level production summaries.
+- Average harvested area.
+- Mean maize production.
+- Weighted mean yield.
+- County production and yield rankings.
+
+4. Production Variability and Stability
+
+- Calculation of Coefficient of Variation (CV).
+- Assessment of county-level yield variability.
+- Classification of production stability.
+
+CV Range| Classification
+Below 20%| Stable
+20–35%| Moderate
+Above 35%| Highly Variable
+
+Generated Outputs
+
+The analysis produces the following CSV files:
+
+- "national_trends.csv"
+- "county_ranking.csv"
+- "county_variability.csv"
+
+Statistical Techniques
+
+- Descriptive statistics.
+- Data aggregation.
+- Linear regression.
+- Growth rate calculations.
+- Weighted yield estimation.
+- County-level ranking.
+- Coefficient of Variation (CV).
+
+Conclusion
+
+The EDA provides insights into temporal and geographical differences in maize production. It identifies production patterns, highlights county-level performance and assesses yield variability, providing a foundation for further statistical modelling and agricultural research.
