@@ -1,0 +1,268 @@
+🌽 Statistical Analysis of Maize Production and Yield Using R
+
+1. Project Overview
+
+This project focuses on the statistical analysis of maize production and yield across different counties and years. Using R programming, the analysis explores relationships between cultivated land area and maize production, evaluates variations in yield, and applies econometric and statistical techniques to understand production patterns.
+
+The project demonstrates the application of statistical methods in agricultural research, particularly in understanding production relationships, county-level differences, and changes in agricultural productivity over time.
+
+2. Project Objectives
+
+- Examine the relationship between maize cultivated area and total production.
+- Evaluate associations using Pearson, Spearman and Kendall correlation methods.
+- Estimate production relationships using Ordinary Least Squares regression.
+- Investigate heteroscedasticity and apply robust standard errors.
+- Account for county-specific and year-specific effects using fixed-effects models.
+- Assess differences in maize yield across counties and years.
+- Test statistical assumptions using parametric and non-parametric methods.
+- Identify yield differences across years using multiple comparison procedures.
+
+3. Dataset Description
+
+The project uses maize production data containing observations across different counties and years.
+
+The main variables include:
+
+Variable| Description
+County| County where maize production was recorded
+Year| Year of observation
+Area| Land area under maize cultivation
+Production| Total maize production
+Yield| Maize yield
+
+4. Statistical Analysis
+
+A. Area and Production Analysis
+
+The following statistical and econometric techniques were applied:
+
+1. Pearson Correlation Analysis
+2. Spearman Rank Correlation
+3. Kendall Rank Correlation
+4. Logarithmic Transformation
+5. Pooled Ordinary Least Squares (OLS) Regression
+6. Breusch-Pagan Heteroscedasticity Test
+7. HC1 Heteroscedasticity-Robust Standard Errors
+8. County Fixed-Effects Regression
+9. Two-Way Fixed-Effects Regression
+10. County-Clustered Standard Errors
+
+The log-log regression model is expressed as:
+
+ln(Production) = β₀ + β₁ln(Area) + ε
+
+The coefficient of cultivated area represents the elasticity of production with respect to cultivated area.
+
+B. Differences in Maize Yield
+
+The following methods were implemented to investigate yield variations:
+
+1. Shapiro-Wilk Normality Test
+2. Brown-Forsythe Test for Homogeneity of Variances
+3. One-Way ANOVA
+4. Welch ANOVA
+5. Kruskal-Wallis Test
+6. Friedman Repeated-Measures Test
+7. Pairwise Wilcoxon Comparisons
+8. Benjamini-Hochberg Multiple Testing Adjustment
+9. Two-Way ANOVA
+
+5. Tools and Technologies
+
+- Programming Language: R
+- Data Manipulation: dplyr
+- Data Reshaping: tidyr
+- Statistical Computing: Base R
+- Methods: Econometrics, Inferential Statistics and Regression Analysis
+
+6. R Scripts
+
+The complete analysis is implemented in:
+
+"maize statistical analysis.R"
+
+Area and Production Analysis
+
+<details>
+<summary><strong>View R Code – Area and Production Analysis</strong></summary># ---- AREA AND PRODUCTION ANALYSIS ----
+
+# Correlation analysis
+print(cor.test(maize$Area, maize$Production))
+
+print(cor.test(maize$Area, maize$Production,
+               method = "spearman", exact = FALSE))
+
+print(cor.test(maize$Area, maize$Production,
+               method = "kendall", exact = FALSE))
+
+# Log transformation
+pos <- maize %>%
+  filter(Area > 0, Production > 0) %>%
+  mutate(lnA = log(Area), lnP = log(Production))
+
+cat("Rows in log sample:", nrow(pos), "\n")
+
+# Heteroscedasticity-robust HC1 standard errors
+robust_hc1 <- function(m) {
+  X <- model.matrix(m)
+  u <- resid(m)
+  n <- nrow(X)
+  k <- ncol(X)
+
+  XtXi <- solve(crossprod(X))
+
+  V <- n / (n - k) *
+    XtXi %*% crossprod(X * u) %*% XtXi
+
+  se <- sqrt(diag(V))
+  t <- coef(m) / se
+
+  cbind(
+    Estimate = coef(m),
+    Std.Error = se,
+    t.value = t,
+    p.value = 2 * pt(-abs(t), df = n - k)
+  )
+}
+
+# Clustered standard errors
+cluster_se <- function(m, cluster) {
+  X <- model.matrix(m)
+  u <- resid(m)
+
+  n <- nrow(X)
+  k <- ncol(X)
+
+  cluster <- factor(cluster)
+  G <- nlevels(cluster)
+
+  XtXi <- solve(crossprod(X))
+  meat <- matrix(0, k, k)
+
+  for (g in levels(cluster)) {
+    i <- which(cluster == g)
+
+    if (length(i) == 0) next
+
+    s <- colSums(X[i, , drop = FALSE] * u[i])
+
+    meat <- meat + tcrossprod(s)
+  }
+
+  V <- (G / (G - 1)) * ((n - 1) / (n - k)) *
+    XtXi %*% meat %*% XtXi
+
+  se <- sqrt(diag(V))
+  t <- coef(m) / se
+
+  cbind(
+    Estimate = coef(m),
+    Std.Error = se,
+    t.value = t,
+    p.value = 2 * pt(-abs(t), df = G - 1)
+  )
+}
+
+# Pooled OLS regression
+ols <- lm(lnP ~ lnA, data = pos)
+print(summary(ols))
+
+# Breusch-Pagan test
+aux <- lm(resid(ols)^2 ~ lnA, data = pos)
+
+bp <- nrow(pos) * summary(aux)$r.squared
+
+cat("Breusch-Pagan: LM =", bp,
+    " p =", pchisq(bp, df = 1, lower.tail = FALSE), "\n")
+
+# Robust standard errors
+print(robust_hc1(ols)["lnA", ])
+
+# County fixed effects
+fe <- lm(lnP ~ lnA + County, data = pos)
+
+cat("\nFixed effects slope for lnA:\n")
+print(summary(fe)$coefficients["lnA", ])
+
+# F-test for county effects
+print(anova(ols, fe))
+
+# County-clustered standard errors
+print(cluster_se(fe, pos$County)["lnA", ])
+
+# Two-way fixed effects
+fe2 <- lm(lnP ~ lnA + County + factor(Year), data = pos)
+
+print(cluster_se(fe2, pos$County)["lnA", ])
+
+</details>Differences in Maize Yield
+
+<details>
+<summary><strong>View R Code – Yield Analysis</strong></summary># ---- DIFFERENCES IN YIELD ----
+
+yd <- maize %>% mutate(Year = factor(Year))
+
+# Shapiro-Wilk normality test
+print(shapiro.test(yd$Yield))
+
+# Brown-Forsythe test
+levene <- function(y, g) {
+  anova(lm(abs(y - ave(y, g, FUN = median)) ~ factor(g)))
+}
+
+print(levene(yd$Yield, yd$County))
+print(levene(yd$Yield, yd$Year))
+
+# Differences across counties
+print(summary(aov(Yield ~ County, data = yd)))
+
+print(oneway.test(Yield ~ County,
+                  data = yd, var.equal = FALSE))
+
+print(kruskal.test(Yield ~ County, data = yd))
+
+# Differences across years
+print(summary(aov(Yield ~ Year, data = yd)))
+
+print(kruskal.test(Yield ~ Year, data = yd))
+
+# Friedman repeated-measures test
+wide <- yd %>%
+  select(County, Year, Yield) %>%
+  pivot_wider(names_from = Year, values_from = Yield)
+
+cc <- complete.cases(wide[, -1])
+
+cat("Counties in Friedman test:",
+    sum(cc), "of", nrow(wide), "\n")
+
+print(friedman.test(as.matrix(wide[cc, -1])))
+
+# Pairwise Wilcoxon comparisons
+print(pairwise.wilcox.test(
+  yd$Yield,
+  yd$Year,
+  p.adjust.method = "BH",
+  exact = FALSE
+))
+
+# Two-way ANOVA
+print(summary(aov(Yield ~ County + Year, data = yd)))
+
+</details>7. Statistical Considerations
+
+- Logarithmic transformation is applied only to positive area and production observations.
+- Robust standard errors are used to address heteroscedasticity.
+- County fixed effects account for unobserved county-specific differences.
+- Two-way fixed effects incorporate county and year effects.
+- The Friedman test uses counties with complete observations across the included years.
+- Benjamini-Hochberg adjustment is applied to pairwise Wilcoxon comparisons.
+
+8. Project Significance
+
+This project demonstrates the practical application of statistical programming in agricultural research.
+
+By combining descriptive statistics, inferential methods and econometric modelling, the analysis provides a framework for investigating agricultural production patterns, geographical differences and temporal variations in maize productivity.
+
+It also demonstrates the use of R programming in data analysis, regression modelling, hypothesis testing and evidence-based agricultural research.
+
